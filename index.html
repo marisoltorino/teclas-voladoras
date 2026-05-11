@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teclas Voladoras</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ══════════════════════════════════════════
+         Pantalla: Login
+    ═══════════════════════════════════════════ -->
+    <div id="screen-login" class="screen active">
+      <div class="login-bg">
+        <div class="login-cloud lc1"></div>
+        <div class="login-cloud lc2"></div>
+        <div class="login-cloud lc3"></div>
+        <div class="login-plane lp1">✈️</div>
+        <div class="login-plane lp2">✈️</div>
+        <div class="login-hill llh1"></div>
+        <div class="login-hill llh2"></div>
+        <div class="login-hill llh3"></div>
+      </div>
+      <div class="login-content">
+        <div class="login-card">
+          <h1>✈️ Teclas Voladoras</h1>
+          <p class="login-subtitle">Un viaje por el mundo de las teclas</p>
+          <div id="login-form">
+            <h2 id="login-heading">Iniciar sesión</h2>
+            <div class="input-group">
+              <label for="login-user">Usuario</label>
+              <input id="login-user" type="text" autocomplete="username" placeholder="Tu nombre de usuario" maxlength="20">
+            </div>
+            <div class="input-group">
+              <label for="login-pass">Contraseña</label>
+              <input id="login-pass" type="password" autocomplete="current-password" placeholder="Tu contraseña" maxlength="40">
+            </div>
+            <p id="login-error" class="login-error hidden"></p>
+            <button id="btn-login" class="btn-primary sierra-btn">Entrar</button>
+            <button id="btn-show-register" class="btn-link">¿No tenés cuenta? Registrate</button>
+          </div>
+          <div id="register-form" class="hidden">
+            <h2>Crear cuenta</h2>
+            <div class="input-group">
+              <label for="reg-user">Usuario</label>
+              <input id="reg-user" type="text" autocomplete="username" placeholder="Elegí un nombre de usuario" maxlength="20">
+            </div>
+            <div class="input-group">
+              <label for="reg-pass">Contraseña</label>
+              <input id="reg-pass" type="password" autocomplete="new-password" placeholder="Elegí una contraseña" maxlength="40">
+            </div>
+            <div class="input-group">
+              <label for="reg-pass2">Repetir contraseña</label>
+              <input id="reg-pass2" type="password" autocomplete="new-password" placeholder="Repetí la contraseña" maxlength="40">
+            </div>
+            <p id="reg-error" class="login-error hidden"></p>
+            <button id="btn-register" class="btn-primary sierra-btn">Crear cuenta</button>
+            <button id="btn-show-login" class="btn-link">¿Ya tenés cuenta? Iniciá sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         Pantalla: Selección de Mundo
+         Fondo: cielo con aviones volando
+    ═══════════════════════════════════════════ -->
+    <div id="screen-worlds" class="screen">
+      <div class="worlds-bg">
+        <div class="ws-sun"></div>
+        <div class="cloud-fly wc1"></div>
+        <div class="cloud-fly wc2"></div>
+        <div class="cloud-fly wc3"></div>
+        <div class="cloud-fly wc4"></div>
+        <div class="plane-anim wp1">✈️</div>
+        <div class="plane-anim wp2">✈️</div>
+        <div class="plane-anim wp3">✈️</div>
+        <div class="worlds-hill wh1"></div>
+        <div class="worlds-hill wh2"></div>
+        <div class="worlds-hill wh3"></div>
+      </div>
+      <div class="worlds-user-bar">
+        <span id="worlds-username"></span>
+        <button id="btn-logout" class="logout-btn">Cerrar sesión</button>
+      </div>
+      <div class="worlds-content">
+        <div class="worlds-header">
+          <h1>✈️ Teclas Voladoras</h1>
+          <p class="subtitle">Un viaje por el mundo de las teclas</p>
+        </div>
+        <div class="worlds-grid">
+          <div class="world-card beach" id="world-beach">
+            <div class="world-scene beach-mini">
+              <div class="mini-mountain m1"></div>
+              <div class="mini-mountain m2"></div>
+              <div class="mini-mountain m3"></div>
+              <div class="mini-grass"></div>
+            </div>
+            <h2>🏔️ Llegando a las Sierras Cordobesas</h2>
+            <p>Fila central, todas las letras, palabras simples &amp; puntuación</p>
+            <div class="world-progress" id="world-progress-beach"></div>
+          </div>
+          <div class="world-card lagoon" id="world-lagoon">
+            <div class="world-scene lagoon-mini">
+              <div class="mini-castle"></div>
+              <div class="mini-sparkle sp1"></div>
+              <div class="mini-sparkle sp2"></div>
+              <div class="mini-sparkle sp3"></div>
+              <div class="mini-sparkle sp4"></div>
+            </div>
+            <h2>🏰 Conociendo la Magia de Disney</h2>
+            <p>Mayúsculas, palabras completas, oraciones &amp; velocidad</p>
+            <div class="world-progress" id="world-progress-lagoon"></div>
+          </div>
+          <div class="world-card cove" id="world-cove">
+            <div class="world-scene cove-mini">
+              <div class="mini-star st1"></div>
+              <div class="mini-star st2"></div>
+              <div class="mini-star st3"></div>
+              <div class="mini-crater cr1"></div>
+              <div class="mini-crater cr2"></div>
+              <div class="mini-moon-surface"></div>
+            </div>
+            <h2>🌙 Aterrizando en La Luna</h2>
+            <p>Párrafos, números, símbolos &amp; gran final</p>
+            <div class="world-progress" id="world-progress-cove"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         Pantalla: Sierras Cordobesas
+         Fondo: paisaje de montañas con nubes y cóndor
+    ═══════════════════════════════════════════ -->
+    <div id="screen-home" class="screen">
+      <div class="sierra-bg">
+        <div class="sierra-sun"></div>
+        <div class="cloud-fly sc1"></div>
+        <div class="cloud-fly sc2"></div>
+        <div class="cloud-fly sc3"></div>
+        <div class="condor-anim">🦅</div>
+        <div class="sierra-mt sm-back smb1"></div>
+        <div class="sierra-mt sm-back smb2"></div>
+        <div class="sierra-mt sm-back smb3"></div>
+        <div class="sierra-mt sm-mid smm1"></div>
+        <div class="sierra-mt sm-mid smm2"></div>
+        <div class="sierra-mt sm-front smf1"></div>
+        <div class="sierra-mt sm-front smf2"></div>
+        <div class="sierra-trees"></div>
+        <div class="sierra-ground-strip"></div>
+      </div>
+      <div class="home-content sierra-overlay">
+        <button class="btn-back world-back" id="btn-world-back-beach">← Mundos</button>
+        <h1>🏔️ Llegando a las Sierras Cordobesas</h1>
+        <p class="subtitle sierra-sub">¡Aprende a mecanografiar entre montañas!</p>
+        <div class="lessons-grid">
+          <div class="lesson-card" data-lesson="1" data-world="beach">
+            <div class="lesson-icon">🏠</div>
+            <h3>Lección 1</h3>
+            <p>Teclas de Fila Central</p>
+            <div class="lesson-status" id="status-1"></div>
+          </div>
+          <div class="lesson-card" data-lesson="2" data-world="beach">
+            <div class="lesson-icon">🔤</div>
+            <h3>Lección 2</h3>
+            <p>Todas las Letras</p>
+            <div class="lesson-status" id="status-2"></div>
+          </div>
+          <div class="lesson-card" data-lesson="3" data-world="beach">
+            <div class="lesson-icon">💬</div>
+            <h3>Lección 3</h3>
+            <p>Palabras Simples</p>
+            <div class="lesson-status" id="status-3"></div>
+          </div>
+          <div class="lesson-card" data-lesson="4" data-world="beach">
+            <div class="lesson-icon">❗</div>
+            <h3>Lección 4</h3>
+            <p>Puntuación</p>
+            <div class="lesson-status" id="status-4"></div>
+          </div>
+        </div>
+        <button id="btn-play-game" class="btn-primary sierra-btn">🦅 Jugar Vuelo en las Sierras</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         Pantalla: Magia de Disney
+         Fondo: cielo nocturno mágico con castillo y fuegos artificiales
+    ═══════════════════════════════════════════ -->
+    <div id="screen-lagoon-home" class="screen">
+      <div class="disney-bg">
+        <div class="dstar dst1"></div>
+        <div class="dstar dst2"></div>
+        <div class="dstar dst3"></div>
+        <div class="dstar dst4"></div>
+        <div class="dstar dst5"></div>
+        <div class="dstar dst6"></div>
+        <div class="dstar dst7"></div>
+        <div class="dstar dst8"></div>
+        <div class="dstar dst9"></div>
+        <div class="dstar dst10"></div>
+        <div class="dstar dst11"></div>
+        <div class="dstar dst12"></div>
+        <div class="disney-castle-bg">🏰</div>
+        <div class="firework fw1"></div>
+        <div class="firework fw2"></div>
+        <div class="firework fw3"></div>
+        <div class="firework fw4"></div>
+        <div class="firework fw5"></div>
+        <div class="magic-glow"></div>
+        <div class="shooting-star ss-anim"></div>
+      </div>
+      <div class="home-content lagoon-home-content">
+        <button class="btn-back world-back lagoon-back-btn" id="btn-world-back-lagoon">← Mundos</button>
+        <h1>🏰 Conociendo la Magia de Disney</h1>
+        <p class="subtitle lagoon-subtitle">¡Escribe con la magia de Disney!</p>
+        <div class="lessons-grid">
+          <div class="lesson-card lagoon-card" data-lesson="5" data-world="lagoon">
+            <div class="lesson-icon">🔠</div>
+            <h3>Lección 5</h3>
+            <p>Mayúsculas</p>
+            <div class="lesson-status" id="status-5"></div>
+          </div>
+          <div class="lesson-card lagoon-card" data-lesson="6" data-world="lagoon">
+            <div class="lesson-icon">📝</div>
+            <h3>Lección 6</h3>
+            <p>Palabras Completas</p>
+            <div class="lesson-status" id="status-6"></div>
+          </div>
+          <div class="lesson-card lagoon-card" data-lesson="7" data-world="lagoon">
+            <div class="lesson-icon">💭</div>
+            <h3>Lección 7</h3>
+            <p>Oraciones</p>
+            <div class="lesson-status" id="status-7"></div>
+          </div>
+          <div class="lesson-card lagoon-card" data-lesson="8" data-world="lagoon">
+            <div class="lesson-icon">⚡</div>
+            <h3>Lección 8</h3>
+            <p>Desafío de Velocidad</p>
+            <div class="lesson-status" id="status-8"></div>
+          </div>
+        </div>
+        <button id="btn-play-bubble-game" class="btn-primary lagoon-btn">✨ Jugar Magia de Burbujas</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         Pantalla: Aterrizando en La Luna
+         Fondo: espacio exterior con luna, estrellas y cohete
+    ═══════════════════════════════════════════ -->
+    <div id="screen-cove-home" class="screen">
+      <div class="luna-bg">
+        <div class="space-star lss1"></div>
+        <div class="space-star lss2"></div>
+        <div class="space-star lss3"></div>
+        <div class="space-star lss4"></div>
+        <div class="space-star lss5"></div>
+        <div class="space-star lss6"></div>
+        <div class="space-star lss7"></div>
+        <div class="space-star lss8"></div>
+        <div class="space-star lss9"></div>
+        <div class="space-star lss10"></div>
+        <div class="space-star lss11"></div>
+        <div class="space-star lss12"></div>
+        <div class="space-star lss13"></div>
+        <div class="space-star lss14"></div>
+        <div class="space-star lss15"></div>
+        <div class="earth-globe"></div>
+        <div class="rocket-anim-luna">🚀</div>
+        <div class="moon-floor-full"></div>
+        <div class="moon-crater lc1"></div>
+        <div class="moon-crater lc2"></div>
+        <div class="moon-crater lc3"></div>
+        <div class="moon-crater lc4"></div>
+        <div class="moon-crater lc5"></div>
+      </div>
+      <div class="home-content cove-home-content">
+        <button class="btn-back world-back cove-back-btn" id="btn-world-back-cove">← Mundos</button>
+        <h1>🌙 Aterrizando en La Luna</h1>
+        <p class="subtitle cove-subtitle">¡Conviértete en astronauta del teclado!</p>
+        <div class="lessons-grid">
+          <div class="lesson-card cove-card" data-lesson="9" data-world="cove">
+            <div class="lesson-icon">📄</div>
+            <h3>Lección 9</h3>
+            <p>Párrafos</p>
+            <div class="lesson-status" id="status-9"></div>
+          </div>
+          <div class="lesson-card cove-card" data-lesson="10" data-world="cove">
+            <div class="lesson-icon">🔢</div>
+            <h3>Lección 10</h3>
+            <p>Números</p>
+            <div class="lesson-status" id="status-10"></div>
+          </div>
+          <div class="lesson-card cove-card" data-lesson="11" data-world="cove">
+            <div class="lesson-icon">🔣</div>
+            <h3>Lección 11</h3>
+            <p>Símbolos</p>
+            <div class="lesson-status" id="status-11"></div>
+          </div>
+          <div class="lesson-card cove-card" data-lesson="12" data-world="cove">
+            <div class="lesson-icon">🚀</div>
+            <h3>Lección 12</h3>
+            <p>Gran Final</p>
+            <div class="lesson-status" id="status-12"></div>
+          </div>
+        </div>
+        <button id="btn-play-lava-game" class="btn-primary cove-btn">🚀 Jugar Alunizaje</button>
+      </div>
+    </div>
+
+    <!-- Pantalla: Lección (compartida) -->
+    <div id="screen-lesson" class="screen">
+      <div class="lesson-header" id="lesson-header">
+        <button id="btn-back" class="btn-back">← Atrás</button>
+        <h2 id="lesson-title">Lección 1</h2>
+        <div id="speed-timer" class="hidden"></div>
+        <div id="lesson-progress-bar"><div id="lesson-progress-fill"></div></div>
+      </div>
+      <div class="lesson-body">
+        <div id="lesson-instruction"></div>
+        <div id="finger-guide"></div>
+        <div id="typing-display">
+          <div id="target-text"></div>
+          <input id="typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Empieza a escribir...">
+        </div>
+        <div id="lesson-feedback"></div>
+        <div id="keyboard-visual"></div>
+      </div>
+    </div>
+
+    <!-- Pantalla: Juego Vuelo en las Sierras -->
+    <div id="screen-game" class="screen">
+      <div class="game-header">
+        <button id="btn-game-back" class="btn-back">← Atrás</button>
+        <h2>🦅 Vuelo en las Sierras</h2>
+        <div class="game-stats">
+          <span>Puntos: <b id="game-score">0</b></span>
+          <span>Vidas: <span id="game-lives">❤️❤️❤️</span></span>
+        </div>
+      </div>
+      <div id="game-area">
+        <canvas id="game-canvas"></canvas>
+        <div id="game-input-area">
+          <input id="game-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la palabra y presiona Enter...">
+        </div>
+      </div>
+      <div id="game-over-screen" class="hidden">
+        <h2>¡Fin del Juego! 🏔️</h2>
+        <p>Puntos: <b id="final-score">0</b></p>
+        <button id="btn-restart" class="btn-primary sierra-btn">Jugar de nuevo</button>
+        <button id="btn-game-home" class="btn-secondary">Inicio</button>
+      </div>
+    </div>
+
+    <!-- Pantalla: Juego Magia de Burbujas -->
+    <div id="screen-bubble-game" class="screen">
+      <div class="game-header lagoon-game-header">
+        <button id="btn-bubble-back" class="btn-back lagoon-btn-back">← Atrás</button>
+        <h2>✨ Magia de Burbujas</h2>
+        <div class="game-stats">
+          <span>Puntos: <b id="bubble-score">0</b></span>
+          <span>Vidas: <span id="bubble-lives">❤️❤️❤️</span></span>
+        </div>
+      </div>
+      <div id="bubble-game-area">
+        <canvas id="bubble-canvas"></canvas>
+        <div id="bubble-input-area">
+          <input id="bubble-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la palabra y presiona Enter...">
+        </div>
+      </div>
+      <div id="bubble-over-screen" class="hidden">
+        <h2>¡Fin del Juego! ✨</h2>
+        <p>Puntos: <b id="bubble-final-score">0</b></p>
+        <button id="btn-bubble-restart" class="btn-primary lagoon-btn">Jugar de nuevo</button>
+        <button id="btn-bubble-home" class="btn-secondary">Inicio</button>
+      </div>
+    </div>
+
+    <!-- Pantalla: Juego Alunizaje -->
+    <div id="screen-lava-game" class="screen">
+      <div class="game-header cove-game-header">
+        <button id="btn-lava-back" class="btn-back cove-btn-back">← Atrás</button>
+        <h2>🚀 Alunizaje</h2>
+        <div class="game-stats">
+          <span>Puntos: <b id="lava-score">0</b></span>
+          <span>Vidas: <span id="lava-lives">❤️❤️❤️</span></span>
+        </div>
+      </div>
+      <div id="lava-game-area">
+        <canvas id="lava-canvas"></canvas>
+        <div id="lava-input-area">
+          <input id="lava-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Escribe la palabra y presiona Enter...">
+        </div>
+      </div>
+      <div id="lava-over-screen" class="hidden">
+        <h2>¡Fin del Juego! 🌙</h2>
+        <p>Puntos: <b id="lava-final-score">0</b></p>
+        <button id="btn-lava-restart" class="btn-primary cove-btn">Jugar de nuevo</button>
+        <button id="btn-lava-home" class="btn-secondary">Inicio</button>
+      </div>
+    </div>
+
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
