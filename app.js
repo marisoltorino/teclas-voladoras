@@ -34,11 +34,11 @@ const LESSONS = [
     id: 1, world: 'beach',
     title: "🏠 Lección 1 – Fila Central",
     instruction: `<b>¡Bienvenido a las Sierras Cordobesas!</b><br>
-      Coloca tus dedos en la <b>fila central</b>: A S D F (izquierda) y J K L ; (derecha).<br>
+      Coloca tus dedos en la <b>fila central</b>: A S D F (izquierda) y J K L Ñ (derecha).<br>
       Los pulgares descansan en la <b>barra espaciadora</b>. ¡Siente el relieve en <b>F</b> y <b>J</b> — esos son tus anclas!`,
     sequences: [
-      { prompt: "Escribe estas teclas de la fila central:", items: ["a","s","d","f","j","k","l",";"] },
-      { prompt: "Ahora prueba pares:", items: ["as","sd","df","jk","kl","l;"] },
+      { prompt: "Escribe estas teclas de la fila central:", items: ["a","s","d","f","j","k","l","ñ"] },
+      { prompt: "Ahora prueba pares:", items: ["as","sd","df","jk","kl","lñ"] },
       { prompt: "Izquierda y derecha:", items: ["af","sk","dl","fj"] },
       { prompt: "Palabras cortas de la fila central:", items: ["sal","saldo","losa","ala","silla","kilo","dial","fila"] },
     ]
