@@ -219,19 +219,24 @@ const LESSONS = [
 // ══════════════════════════════════════════════
 
 const KEY_FINGER = {
-  '`':['f-pinky-l','L'],'1':['f-pinky-l','L'],'2':['f-ring-l','L'],'3':['f-mid-l','L'],
+  // Fila de números (teclado español latinoamericano)
+  '|':['f-pinky-l','L'],'1':['f-pinky-l','L'],'2':['f-ring-l','L'],'3':['f-mid-l','L'],
   '4':['f-index-l','L'],'5':['f-index-l','L'],'6':['f-index-r','R'],'7':['f-index-r','R'],
-  '8':['f-mid-r','R'],'9':['f-ring-r','R'],'0':['f-ring-r','R'],'-':['f-pinky-r','R'],'=':['f-pinky-r','R'],
+  '8':['f-mid-r','R'],'9':['f-ring-r','R'],'0':['f-ring-r','R'],"'":['f-pinky-r','R'],'¿':['f-pinky-r','R'],
+  // Fila superior
   'q':['f-pinky-l','L'],'w':['f-ring-l','L'],'e':['f-mid-l','L'],'r':['f-index-l','L'],'t':['f-index-l','L'],
   'y':['f-index-r','R'],'u':['f-index-r','R'],'i':['f-mid-r','R'],'o':['f-ring-r','R'],'p':['f-pinky-r','R'],
-  '[':['f-pinky-r','R'],']':['f-pinky-r','R'],'\\':['f-pinky-r','R'],
+  '´':['f-pinky-r','R'],'+':['f-pinky-r','R'],
+  // Fila central
   'a':['f-pinky-l','L'],'s':['f-ring-l','L'],'d':['f-mid-l','L'],'f':['f-index-l','L'],'g':['f-index-l','L'],
-  'h':['f-index-r','R'],'j':['f-index-r','R'],'k':['f-mid-r','R'],'l':['f-ring-r','R'],';':['f-pinky-r','R'],"'":['f-pinky-r','R'],
+  'h':['f-index-r','R'],'j':['f-index-r','R'],'k':['f-mid-r','R'],'l':['f-ring-r','R'],'ñ':['f-pinky-r','R'],
+  '{':['f-pinky-r','R'],'}':['f-pinky-r','R'],
+  // Fila inferior
   'z':['f-pinky-l','L'],'x':['f-ring-l','L'],'c':['f-mid-l','L'],'v':['f-index-l','L'],'b':['f-index-l','L'],
-  'n':['f-index-r','R'],'m':['f-index-r','R'],',':['f-mid-r','R'],'.':['f-ring-r','R'],'/':['f-pinky-r','R'],
-  ' ':['f-thumb','B'],'!':['f-pinky-l','L'],
+  'n':['f-index-r','R'],'m':['f-index-r','R'],',':['f-mid-r','R'],'.':['f-ring-r','R'],'-':['f-pinky-r','R'],
+  ' ':['f-thumb','B'],'!':['f-pinky-l','L'],'?':['f-pinky-r','R'],
 };
-const HOME_ROW_KEYS = new Set(['a','s','d','f','j','k','l',';']);
+const HOME_ROW_KEYS = new Set(['a','s','d','f','j','k','l','ñ']);
 
 // ══════════════════════════════════════════════
 // ESTADO
@@ -429,10 +434,10 @@ function goHomeForWorld(world) {
 // ══════════════════════════════════════════════
 
 const KB_LAYOUT = [
-  ['`','1','2','3','4','5','6','7','8','9','0','-','=','⌫'],
-  ['Tab','q','w','e','r','t','y','u','i','o','p','[',']','\\'],
-  ['Caps','a','s','d','f','g','h','j','k','l',';',"'",'Enter'],
-  ['Shift','z','x','c','v','b','n','m',',','.','/','Shift'],
+  ['|','1','2','3','4','5','6','7','8','9','0',"'",'¿','⌫'],
+  ['Tab','q','w','e','r','t','y','u','i','o','p','´','+'],
+  ['Caps','a','s','d','f','g','h','j','k','l','ñ','{','}','Enter'],
+  ['Shift','z','x','c','v','b','n','m',',','.','-','Shift'],
   ['Space'],
 ];
 
@@ -500,7 +505,7 @@ function buildFingerGuide(activeChar) {
       ? ['f-pinky-l','f-ring-l','f-mid-l','f-index-l','f-thumb']
       : ['f-thumb','f-index-r','f-mid-r','f-ring-r','f-pinky-r'];
     const heights = side === 'left' ? [55,65,72,70,42] : [42,70,72,65,55];
-    const homeLabels = side === 'left' ? ['A','S','D','F','_'] : ['_','J','K','L',';'];
+    const homeLabels = side === 'left' ? ['A','S','D','F','_'] : ['_','J','K','L','Ñ'];
     classes.forEach((cls, i) => {
       const f = document.createElement('div');
       f.className = `finger ${cls}`;
